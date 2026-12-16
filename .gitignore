@@ -1,15 +1,10 @@
-.sass-cache
 node_modules
-npm-debug.log
-Gemfile.lock
+dist
+.astro
+npm-debug.log*
 
+.env*
+*_local.*
 
-js/*.js*
-/*.html
-
-!.gitkeep
-.db_thumb
 .DS_Store
 ._*
-
-*_local.*

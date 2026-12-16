@@ -1,0 +1,26 @@
+---
+import { categories, categoryIds } from '../data/categories'
+import { getPosts } from '../data/posts'
+
+const path = Astro.url.pathname
+const posts = await getPosts()
+// Only categories that have a post to show.
+const used = categoryIds.filter((id) => posts.some(({ data }) => data.categories.includes(id)))
+const links = [{ href: '/', label: 'All posts' }, ...used.map((id) => ({ href: `/categories/${id}/`, label: categories[id] }))]
+---
+
+{
+  used.length > 0 && (
+    <nav class="categories" aria-label="Categories">
+      <ul>
+        {links.map(({ href, label }) => (
+          <li>
+            <a href={href} aria-current={path === href ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

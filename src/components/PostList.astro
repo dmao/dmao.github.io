@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import FormattedDate from './FormattedDate.astro'
+import PostCategories from './PostCategories.astro'
+
+interface Props {
+  posts: CollectionEntry<'blog'>[]
+  /** Level of the post titles, one below the heading above the list. */
+  heading: 'h2' | 'h3'
+}
+const { posts, heading: Heading } = Astro.props
+---
+
+<ul class="posts">
+  {
+    posts.map(({ id, data }) => (
+      <li class="post-item">
+        <div class="post-item__meta">
+          <FormattedDate date={data.date} />
+          {data.categories.length > 0 && <p><PostCategories ids={data.categories} /></p>}
+        </div>
+        <div lang={data.lang}>
+          <Heading class="posts__title">
+            <a href={`/blog/${id}/`}>{data.title}</a>
+            {data.draft && <span class="draft">Draft</span>}
+          </Heading>
+          <p>{data.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

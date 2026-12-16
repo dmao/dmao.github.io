@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import FormattedDate from '../../components/FormattedDate.astro'
+import PostCategories from '../../components/PostCategories.astro'
+import { getPosts } from '../../data/posts'
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post) => {
+    const { series } = post.data
+    // getPosts() is newest first; a series reads oldest first.
+    const parts = series ? posts.filter((other) => other.data.series === series).reverse() : []
+    return { params: { id: post.id }, props: { post, parts } }
+  })
+}
+
+const { post, parts } = Astro.props
+const { title, description, date, updated, categories: postCategories, lang, series } = post.data
+const { Content } = await render(post)
+---
+
+<Base title={title} description={description} type="article">
+  <div slot="band" lang={lang}>
+    <h1>{title}</h1>
+    <div class="band__meta">
+      <FormattedDate date={date} lang={lang} />
+      {postCategories.length > 0 && <p lang="en"><PostCategories ids={postCategories} /></p>}
+    </div>
+  </div>
+  <article class="prose" lang={lang}>
+    <Content />
+  </article>
+  <div class="post-end">
+    {
+      parts.length > 1 && (
+        <nav class="series" aria-labelledby="series-title">
+          <h2 id="series-title">Series: {series}</h2>
+          <ol>
+            {parts.map((part) => (
+              <li>
+                {part.id === post.id ? (
+                  <span aria-current="page">{part.data.title} (this post)</span>
+                ) : (
+                  <a href={`/blog/${part.id}/`}>{part.data.title}</a>
+                )}
+                {part.data.draft && <span class="draft">Draft</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {postCategories.length > 0 && <p>Filed under <PostCategories ids={postCategories} /></p>}
+    {updated && <p>Updated <FormattedDate date={updated} /></p>}
+    <p><a href="/">All posts</a></p>
+  </div>
+</Base>

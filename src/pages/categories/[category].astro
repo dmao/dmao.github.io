@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro'
+import CategoryNav from '../../components/CategoryNav.astro'
+import PostList from '../../components/PostList.astro'
+import { categories, categoryIds } from '../../data/categories'
+import { site } from '../../data/site'
+import { getPosts } from '../../data/posts'
+
+export async function getStaticPaths() {
+  const all = await getPosts()
+  return categoryIds
+    .map((category) => ({
+      params: { category },
+      props: { name: categories[category], posts: all.filter(({ data }) => data.categories.includes(category)) },
+    }))
+    .filter(({ props }) => props.posts.length > 0)
+}
+
+const { name, posts } = Astro.props
+---
+
+<Base title={name} description={`Posts about ${name} on ${site.name}.`}>
+  <h1 slot="band" class="home-title">{name}</h1>
+  <CategoryNav />
+  <PostList posts={posts} heading="h2" />
+</Base>

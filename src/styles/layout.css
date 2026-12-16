@@ -1,0 +1,29 @@
+/* Page layout */
+
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+main:has(> .categories) {
+  padding-top: 1.5rem;
+}
+
+main {
+  flex: 1;
+  padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: var(--blue);
+}
+
+.skip:focus {
+  top: 1rem;
+}
