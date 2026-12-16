@@ -16,8 +16,7 @@ ul {
 }
 
 ul:where([class]),
-.services ul,
-.more ul {
+.services ul {
   padding: 0;
   list-style: none;
 }

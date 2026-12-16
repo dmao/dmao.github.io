@@ -1,8 +1,7 @@
 ---
-import { Image } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import { site } from '../data/site'
-import { jobs, moreProjects, projects, services, yearsAt } from '../data/resume'
+import { jobs, services } from '../data/resume'
 ---
 
 <Base title="Resume" description="Solid foundations for modern front-end development - Sass, javascript & automation">
@@ -41,54 +40,21 @@ import { jobs, moreProjects, projects, services, yearsAt } from '../data/resume'
             <div>
               <h3>{job.role}</h3>
               <p>
-                {'fullName' in job ? job.fullName : job.company}
-                {'place' in job && <span class="jobs__place">, {job.place}</span>}
+                {job.company}
+                {job.place && <span class="jobs__place">, {job.place}</span>}
               </p>
+              {job.work && (
+                <ul class="jobs__work">
+                  {job.work.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {job.clients && <p class="jobs__clients">Clients: {job.clients.join(', ')}</p>}
             </div>
           </li>
         ))
       }
     </ul>
-  </section>
-
-  <section class="section">
-    <h2>Projects</h2>
-    <ul class="projects">
-      {
-        projects.map(({ name, company, sector, url, image }) => (
-          <li>
-            <a href={url}>
-              <Image src={image} alt="" width={380} densities={[1, 2]} />
-              <h3>{name}</h3>
-            </a>
-            <p>
-              {sector}, for {company}, {yearsAt(company)}
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="section">
-    <h2>More projects</h2>
-    <div class="more">
-      {
-        moreProjects.map(({ company, url, items }) => (
-          <div>
-            <h3>
-              For <a href={url}>{company}</a>, {yearsAt(company)}
-            </h3>
-            <ul>
-              {items.map((item) => (
-                <li>
-                  <a href={item.url}>{item.name}</a>, {item.sector}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
   </section>
 </Base>

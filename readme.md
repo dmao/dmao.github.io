@@ -29,7 +29,7 @@ To add a category, add a line to `src/data/categories.ts`. Its page appears once
 
 ## Update the resume
 
-Edit `src/data/resume.ts`. Project images are in `src/assets/clients/`.
+Edit `src/data/resume.ts`.
 
 ## Logo
 
