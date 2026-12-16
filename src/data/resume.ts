@@ -21,7 +21,7 @@ export const services: { title: string; items: string[] }[] = [
       'Embeddable widgets',
       'Dashboards and back-office interfaces',
       'Accessibility',
-      'Responsive design',
+      'Web performance',
       'User experience',
       'Technical documentation',
       'AI-assisted development with Claude Code',
@@ -31,7 +31,6 @@ export const services: { title: string; items: string[] }[] = [
 
 // Newest first
 export const jobs: {
-  role: string
   company: string
   place?: string
   from: string
@@ -40,7 +39,6 @@ export const jobs: {
   clients?: string[]
 }[] = [
   {
-    role: 'Senior Frontend Developer',
     company: 'Fluid',
     place: 'Remote',
     from: 'Apr 2023',
@@ -53,19 +51,17 @@ export const jobs: {
     ],
   },
   {
-    role: 'Frontend Developer, freelance',
     company: 'XWP',
     place: 'Remote',
     from: 'Feb 2020',
     to: 'Mar 2023',
     work: [
-      'Built the front end of the starter theme for WordPress VIP projects',
-      'Styled blocks and patterns, and set up design tokens in theme.json',
-      'Documented the CSS and the blocks for other developers',
+      'Responsible for the HTML and CSS of everything the agency delivered',
+      'Specialised in web performance',
+      'Built the front end of the starter theme for WordPress VIP projects, with its blocks, design tokens and documentation',
     ],
   },
   {
-    role: 'UI Developer',
     company: 'Gaming Innovation Group',
     place: 'Marbella, Spain',
     from: 'Oct 2014',
@@ -73,7 +69,6 @@ export const jobs: {
     clients: ['Kaboo', 'Thrills', 'SuperLenny'],
   },
   {
-    role: 'CTO / Frontend Developer',
     company: 'Afreak consulting & communication',
     place: 'Lomé, Togo',
     from: 'Jan 2013',
@@ -81,7 +76,6 @@ export const jobs: {
     clients: ['Heritage', 'Hotel Sancta Maria', 'Mary Travels'],
   },
   {
-    role: 'Frontend Developer',
     company: 'TenTwelve',
     place: 'Brussels, Belgium',
     from: 'Jan 2012',
@@ -97,7 +91,6 @@ export const jobs: {
     ],
   },
   {
-    role: 'Frontend Developer',
     company: 'Emakina',
     place: 'Belgium',
     from: 'Jun 2007',

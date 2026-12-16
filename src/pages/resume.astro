@@ -6,7 +6,7 @@ import { jobs, services } from '../data/resume'
 
 <Base title="Resume" description="Solid foundations for modern front-end development - Sass, javascript & automation">
   <h1 slot="band">
-    Hi, I'm <a href={site.linkedin}>Didier Mahaux</a> a belgian UI developer, coding fast responsive websites &
+    Hi, I'm <a href={site.linkedin}>Didier Mahaux</a>, a Belgian Frontend Developer, coding fast responsive websites &
     applications.
   </h1>
 
@@ -38,11 +38,10 @@ import { jobs, services } from '../data/resume'
               {job.from} – {job.to}
             </p>
             <div>
-              <h3>{job.role}</h3>
-              <p>
+              <h3>
                 {job.company}
                 {job.place && <span class="jobs__place">, {job.place}</span>}
-              </p>
+              </h3>
               {job.work && (
                 <ul class="jobs__work">
                   {job.work.map((item) => (
