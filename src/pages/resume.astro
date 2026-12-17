@@ -4,10 +4,10 @@ import { site } from '../data/site'
 import { jobs, services } from '../data/resume'
 ---
 
-<Base title="Resume" description="Solid foundations for modern front-end development - Sass, javascript & automation">
+<Base title="Resume" description="Didier Mahaux, Belgian Frontend Developer. I build interfaces that load fast and work for everyone.">
   <h1 slot="band">
-    Hi, I'm <a href={site.linkedin}>Didier Mahaux</a>, a Belgian Frontend Developer, coding fast responsive websites &
-    applications.
+    Hi, I'm <a href={site.linkedin}>Didier Mahaux</a>, a Belgian Frontend Developer. I build interfaces that load fast
+    and work for everyone.
   </h1>
 
   <section class="section">
@@ -55,5 +55,12 @@ import { jobs, services } from '../data/resume'
         ))
       }
     </ul>
+  </section>
+
+  <section class="section">
+    <h2>Contact</h2>
+    <p>
+      The easiest way to reach me is on <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+    </p>
   </section>
 </Base>

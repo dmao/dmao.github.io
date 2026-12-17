@@ -67,7 +67,8 @@ const menu = [
     </div>
     <main id="content" class="wrap"><slot /></main>
     <footer class="wrap footer">
-      <p>©{new Date().getFullYear()} <a href={site.linkedin} target="_blank" rel="noopener noreferrer">{site.author}</a></p>
+      <p>©{new Date().getFullYear()} {site.author}</p>
+      <p><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
       <p><a href={site.source} target="_blank" rel="noopener noreferrer">Source</a></p>
       <p><a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a></p>
     </footer>
