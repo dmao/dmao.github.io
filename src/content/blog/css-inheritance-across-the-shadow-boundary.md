@@ -19,7 +19,7 @@ The browser [computes inheritance](https://drafts.csswg.org/css-shadow-1/) on th
 - A slotted element inherits from the **`<slot>`** it is assigned to, not from its light-DOM parent. This applies to CSS properties; the HTML `lang` and `dir` attributes still follow the DOM parent ([MDN: Using shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM)).
 
 ```html
-<body style="color: crimson; font: 14px/2 Georgia, serif; text-align: center">
+<body style="color: green; font: 24px/2 cursive; text-align: center">
   <my-card>
     <span>Slotted text</span>
   </my-card>
@@ -42,7 +42,42 @@ class MyCard extends HTMLElement {
 customElements.define('my-card', MyCard);
 ```
 
-The paragraph inside the shadow root renders crimson, in Georgia, 14 px, double-spaced and centred. The page's `p { … }` or `.title { … }` rules could not have reached it, yet five values from `<body>` did. The component only ever chose the weight.
+The paragraph inside the shadow root renders green, in a cursive font, 24 px, double-spaced and centred. The page's `p { … }` or `.title { … }` rules could not have reached it, yet five values from `<body>` did. The component only ever chose the weight.
+
+Try it. This is a real shadow root: untick a line to remove it from the page.
+
+<figure class="demo">
+  <div class="demo__code">
+    <fieldset>
+      <legend><code>body</code> in the page</legend>
+      <label><input type="checkbox" name="color" checked /> <code>color: green</code></label>
+      <label><input type="checkbox" name="family" checked /> <code>font-family: cursive</code></label>
+      <label><input type="checkbox" name="size" checked /> <code>font-size: 24px</code></label>
+      <label><input type="checkbox" name="leading" checked /> <code>line-height: 2</code></label>
+      <label><input type="checkbox" name="align" checked /> <code>text-align: center</code></label>
+    </fieldset>
+    <fieldset>
+      <legend><code>.title</code> in the page</legend>
+      <label><input type="checkbox" name="title" checked /> <code>text-decoration: underline</code></label>
+    </fieldset>
+    <div>
+      <p class="demo__own"><code>.title</code> in the component</p>
+      <p><code>font-weight: 700</code></p>
+    </div>
+  </div>
+  <div class="demo__page">
+    <p class="title">In the page</p>
+    <my-card>
+      <template shadowrootmode="open">
+        <style>.title { font-weight: 700; }</style>
+        <p class="title">Inside the shadow root</p>
+        <slot></slot>
+      </template>
+      <span>Slotted text</span>
+    </my-card>
+  </div>
+  <figcaption>The dashed box is the component. The <code>body</code> values reach all three texts. The page’s <code>.title</code> rule only reaches the one in the page, although the paragraph in the shadow root has the same class. That paragraph is bold because the component says so.</figcaption>
+</figure>
 
 The same flat-tree rule decides `em` and `%` values: an `em` inside the shadow tree is relative to the font size inherited from the page ([MDN: &lt;length>](https://developer.mozilla.org/en-US/docs/Web/CSS/length)).
 

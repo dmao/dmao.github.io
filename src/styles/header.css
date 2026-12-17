@@ -42,6 +42,14 @@
   vertical-align: calc(var(--height) * -24 / 107);
 }
 
+/* A stroke as wide as the radius fills the disc. Without JavaScript, the thin hand of the logo stays. */
+.bar__logo .year {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 37.55;
+  stroke-dasharray: var(--year, 0.025) 1;
+}
+
 .bar a {
   display: inline-block;
   padding-block: 0.25rem;

@@ -1,0 +1,118 @@
+/* Interactive demo in a post: the ticked declarations apply to .demo__page, which stands for <body> */
+
+.demo {
+  display: grid;
+  gap: 1px;
+  margin-inline: 0;
+  margin-block: 2rem;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.demo__code,
+.demo figcaption {
+  padding: 1.25rem;
+  background: var(--page);
+}
+
+.demo__code {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.demo fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo legend,
+.demo__own {
+  padding: 0;
+  font-weight: 650;
+}
+
+.demo label {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  padding-block: 0.25rem;
+  cursor: pointer;
+}
+
+.demo input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--link);
+}
+
+.demo__code code {
+  padding: 0;
+  background: none;
+}
+
+.demo label:has(input:not(:checked)) code {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.demo figcaption {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Always light, so that green stays readable in dark mode. */
+.demo__page {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  min-height: 15rem;
+  padding: 1.25rem;
+  background: #fff;
+  color: #303044;
+}
+
+.demo my-card {
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 2px dashed #8a8aa3;
+}
+
+.demo:has([name='color']:checked) .demo__page {
+  color: green;
+}
+
+.demo:has([name='family']:checked) .demo__page {
+  font-family: cursive;
+}
+
+.demo:has([name='size']:checked) .demo__page {
+  font-size: 24px;
+}
+
+.demo:has([name='leading']:checked) .demo__page {
+  line-height: 2;
+}
+
+.demo:has([name='align']:checked) .demo__page {
+  text-align: center;
+}
+
+/* A plain class selector: it would match inside the shadow root too, if it could. */
+.demo:has([name='title']:checked) .title {
+  text-decoration: underline;
+}
+
+@media (width >= 48rem) {
+  .demo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .demo figcaption {
+    grid-column: 1 / -1;
+  }
+}

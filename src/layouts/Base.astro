@@ -43,6 +43,16 @@ const menu = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {/* Fills the logo with the part of the year that has passed. In the browser, because the page is static. */}
+    <script is:inline>
+      {
+        const now = new Date()
+        const year = now.getFullYear()
+        const start = Date.UTC(year, 0, 1)
+        const passed = (Date.UTC(year, now.getMonth(), now.getDate()) - start) / (Date.UTC(year + 1, 0, 1) - start)
+        document.documentElement.style.setProperty('--year', passed)
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -67,7 +77,12 @@ const menu = [
     </div>
     <main id="content" class="wrap"><slot /></main>
     <footer class="wrap footer">
-      <p>©{new Date().getFullYear()} {site.author}</p>
+      <p>
+        ©<span id="year">{new Date().getFullYear()}</span> {site.author}
+        <script is:inline>
+          document.getElementById('year').textContent = new Date().getFullYear()
+        </script>
+      </p>
       <p><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
       <p><a href={site.source} target="_blank" rel="noopener noreferrer">Source</a></p>
       <p><a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a></p>
