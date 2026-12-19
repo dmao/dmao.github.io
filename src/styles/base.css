@@ -24,6 +24,8 @@ ul:where([class]),
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Keeps room for the scrollbar, so the header doesn't move between short and long pages. */
+  scrollbar-gutter: stable;
 }
 
 @media (prefers-reduced-motion: no-preference) {
