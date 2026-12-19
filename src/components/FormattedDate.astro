@@ -1,0 +1,16 @@
+---
+interface Props {
+  date: Date
+  lang?: string
+}
+const { date, lang = 'en' } = Astro.props
+// UTC, so a date written as 2026-12-16 never shifts by a day.
+const label = date.toLocaleDateString(lang === 'en' ? 'en-GB' : lang, {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+---
+
+<time datetime={date.toISOString().slice(0, 10)}>{label}</time>

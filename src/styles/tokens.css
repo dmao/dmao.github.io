@@ -1,0 +1,13 @@
+/* Colours. Fonts are set up in astro.config.mjs */
+
+:root {
+  color-scheme: light dark;
+
+  --blue: #0000ff;
+  --page: light-dark(#ffffff, #14142b);
+  --surface: light-dark(#f2f2f6, #20203c);
+  --ink: light-dark(#303044, #e4e4f0);
+  --muted: light-dark(#62627a, #a8a8c2);
+  --line: light-dark(#d9d9e3, #3a3a5c);
+  --link: light-dark(#0000ff, #a9afff);
+}

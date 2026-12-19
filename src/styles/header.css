@@ -1,0 +1,71 @@
+/* Blue band: logo, menu and page title, the same on every page */
+
+.band {
+  background: var(--blue);
+  color: #fff;
+}
+
+.band a {
+  color: inherit;
+}
+
+.band__content {
+  padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.band h1 {
+  max-width: 22ch;
+  font-size: clamp(2rem, 1.25rem + 3.2vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.band__meta {
+  margin-top: 1.25rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.bar__logo svg {
+  --height: clamp(1.625rem, 1.1rem + 2.7vw, 2rem);
+  width: auto;
+  height: var(--height);
+  /* Puts the digits, not the tail of the p, on the menu's baseline. */
+  vertical-align: calc(var(--height) * -24 / 107);
+}
+
+/* A stroke as wide as the radius fills the disc. Without JavaScript, the thin hand of the logo stays. */
+.bar__logo .year {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 37.55;
+  stroke-dasharray: var(--year, 0.025) 1;
+}
+
+.bar a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  text-decoration-line: none;
+}
+
+.bar a:hover,
+.bar a[aria-current] {
+  text-decoration-line: underline;
+}
+
+.bar a[aria-current] {
+  text-decoration-thickness: 0.16em;
+}
+
+.bar__menu {
+  display: flex;
+  gap: 1.5rem;
+}

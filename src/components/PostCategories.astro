@@ -1,0 +1,17 @@
+---
+import { categories, type Category } from '../data/categories'
+
+interface Props {
+  ids: Category[]
+}
+const { ids } = Astro.props
+---
+
+{
+  ids.map((id, i) => (
+    <>
+      {i > 0 && ', '}
+      <a href={`/categories/${id}/`}>{categories[id]}</a>
+    </>
+  ))
+}

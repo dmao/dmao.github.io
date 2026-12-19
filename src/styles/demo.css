@@ -1,0 +1,149 @@
+/* Interactive demos in a post. A ticked line applies to .demo__page, which stands for the page. */
+
+.demo {
+  display: grid;
+  gap: 1px;
+  margin-inline: 0;
+  margin-block: 2rem;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.demo__code,
+.demo figcaption {
+  padding: 1.25rem;
+  background: var(--page);
+}
+
+.demo__code {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.demo fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo legend,
+.demo__own p:first-child {
+  padding: 0;
+  font-weight: 650;
+}
+
+.demo label {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  padding-block: 0.25rem;
+  cursor: pointer;
+}
+
+.demo input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--link);
+}
+
+.demo__code code {
+  padding: 0;
+  background: none;
+}
+
+.demo label:has(input:not(:checked)) code {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.demo figcaption {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Always light, so that green stays readable in dark mode. */
+.demo__page {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  min-height: 15rem;
+  padding: 1.25rem;
+  background: #fff;
+  color: #303044;
+  color-scheme: light;
+}
+
+.demo my-card:not(.plain) {
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 2px dashed #8a8aa3;
+}
+
+.demo:has([name='color']:checked) .demo__page {
+  color: green;
+}
+
+.demo:has([name='family']:checked) .demo__page {
+  font-family: cursive;
+}
+
+.demo:has([name='size']:checked) .demo__page {
+  font-size: 24px;
+}
+
+.demo:has([name='leading']:checked) .demo__page {
+  line-height: 2;
+}
+
+.demo:has([name='align']:checked) .demo__page {
+  text-align: center;
+}
+
+/* Plain selectors: they would match inside the shadow root too, if they could. */
+.demo:has([name='title']:checked) .title {
+  text-decoration: underline;
+}
+
+.demo:has([name='gap']:checked) .demo__page {
+  --gap: 40px;
+}
+
+.demo:has([name='border']:checked) my-card {
+  border: 4px solid green;
+}
+
+.demo:has([name='padding']:checked) my-card {
+  padding: 0;
+}
+
+.demo:has([name='display']:checked) my-card {
+  display: none;
+}
+
+.demo:has([name='part']:checked) my-card::part(label),
+.demo:has([name='inner']:checked) my-card p,
+.demo:has([name='slotted']:checked) my-card span {
+  color: green;
+}
+
+.demo:has([name='scheme']:checked) .demo__page {
+  color-scheme: dark;
+}
+
+.demo:has([name='visibility']:checked) my-card {
+  visibility: hidden;
+}
+
+@media (width >= 48rem) {
+  .demo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .demo figcaption {
+    grid-column: 1 / -1;
+  }
+}

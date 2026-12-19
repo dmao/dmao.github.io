@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import CategoryNav from '../components/CategoryNav.astro'
+import PostCategories from '../components/PostCategories.astro'
+import PostList from '../components/PostList.astro'
+import FormattedDate from '../components/FormattedDate.astro'
+import { site } from '../data/site'
+import { getPosts } from '../data/posts'
+
+/** Posts shown in full. Older ones are listed below them. */
+const FULL_POSTS = 5
+
+const posts = await getPosts()
+const latest = await Promise.all(
+  posts.slice(0, FULL_POSTS).map(async (post) => ({ ...post, Content: (await render(post)).Content })),
+)
+const older = posts.slice(FULL_POSTS)
+---
+
+<Base>
+  <h1 slot="band" class="home-title">{site.description}</h1>
+  <CategoryNav />
+  {posts.length === 0 && <p>No posts yet. Subscribe to the <a href="/rss.xml">RSS feed</a> to get the first one.</p>}
+  <div class="latest">
+    {
+      latest.map(({ id, data, Content }) => (
+        <article class="post-item">
+          <div class="post-item__meta">
+            <FormattedDate date={data.date} />
+            {data.categories.length > 0 && <p><PostCategories ids={data.categories} /></p>}
+          </div>
+          <div lang={data.lang}>
+            <h2 class="latest__title">
+              <a href={`/blog/${id}/`}>{data.title}</a>
+              {data.draft && <span class="draft">Draft</span>}
+            </h2>
+            <div class="prose">
+              <Content />
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  {
+    older.length > 0 && (
+      <section class="older">
+        <h2>Older posts</h2>
+        <PostList posts={older} heading="h3" />
+      </section>
+    )
+  }
+</Base>

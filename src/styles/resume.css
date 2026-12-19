@@ -1,0 +1,58 @@
+/* Resume page */
+
+.section + .section {
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.section > h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+}
+
+.section h3 {
+  font-size: 1.125rem;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem;
+}
+
+.services h3 {
+  margin-bottom: 0.5rem;
+}
+
+.jobs {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.jobs__dates,
+.jobs__place {
+  color: var(--muted);
+}
+
+.jobs__place {
+  font-weight: normal;
+}
+
+.jobs__work,
+.jobs__clients {
+  max-width: 40rem;
+  margin-top: 0.25rem;
+}
+
+.jobs__work {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+@media (width >= 48rem) {
+  .jobs > li {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    align-items: baseline;
+    gap: 2rem;
+  }
+}
