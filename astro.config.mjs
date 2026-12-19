@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap'
 const fonts = './src/assets/fonts/atkinson-hyperlegible'
 
 export default defineConfig({
-  site: 'https://dmao.github.io',
+  site: 'https://365rpm.net',
   trailingSlash: 'always',
   integrations: [sitemap()],
   // About 3 KB compressed: cheaper in the page than as a request that blocks rendering.
