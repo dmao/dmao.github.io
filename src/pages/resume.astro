@@ -57,10 +57,27 @@ import { jobs, services } from '../data/resume'
     </ul>
   </section>
 
-  <section class="section">
+  <section class="section" id="contact">
     <h2>Contact</h2>
     <p>
-      The easiest way to reach me is on <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+      Find me on <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><span
+        class="email"
+        hidden>, or write to me: <button type="button">show my email address</button></span>.
     </p>
+    {/* The address is built on click, so that spam bots don't find it in the page. */}
+    <script is:inline>
+      {
+        const email = document.querySelector('.email')
+        email.hidden = false
+        email.querySelector('button').addEventListener('click', ({ currentTarget }) => {
+          const address = ['contact', '365rpm.net'].join(String.fromCharCode(64))
+          const link = document.createElement('a')
+          link.href = `mailto:${address}`
+          link.textContent = address
+          currentTarget.replaceWith(link)
+          link.focus()
+        })
+      }
+    </script>
   </section>
 </Base>
