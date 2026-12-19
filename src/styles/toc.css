@@ -1,0 +1,45 @@
+/* Table of contents of a long post: above the text, or beside it on a wide screen */
+
+.toc {
+  max-width: 62ch;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.toc h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.toc__list {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.prose :is(h2, h3) {
+  scroll-margin-top: 1.5rem;
+}
+
+@media (width >= 68rem) {
+  .with-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 62ch) minmax(0, 1fr);
+    gap: 4rem;
+  }
+
+  .toc {
+    position: sticky;
+    top: 2rem;
+    order: 1;
+    align-self: start;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}

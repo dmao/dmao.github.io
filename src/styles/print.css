@@ -13,6 +13,7 @@
   .skip,
   .bar,
   .categories,
+  .toc,
   .footer {
     display: none;
   }

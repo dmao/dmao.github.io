@@ -5,6 +5,9 @@ import FormattedDate from '../../components/FormattedDate.astro'
 import PostCategories from '../../components/PostCategories.astro'
 import { getPosts } from '../../data/posts'
 
+/** A post with at least this many sections gets a table of contents. */
+const TOC_MIN_SECTIONS = 5
+
 export async function getStaticPaths() {
   const posts = await getPosts()
   return posts.map((post) => {
@@ -17,7 +20,9 @@ export async function getStaticPaths() {
 
 const { post, parts } = Astro.props
 const { title, description, date, updated, categories: postCategories, lang, series } = post.data
-const { Content } = await render(post)
+const { Content, headings } = await render(post)
+const sections = headings.filter(({ depth }) => depth === 2)
+const hasToc = sections.length >= TOC_MIN_SECTIONS
 ---
 
 <Base title={title} description={description} type="article">
@@ -28,9 +33,25 @@ const { Content } = await render(post)
       {postCategories.length > 0 && <p lang="en"><PostCategories ids={postCategories} /></p>}
     </div>
   </div>
-  <article class="prose" lang={lang}>
-    <Content />
-  </article>
+  <div class:list={{ 'with-toc': hasToc }}>
+    {
+      hasToc && (
+        <nav class="toc" aria-labelledby="toc-title" lang={lang}>
+          <h2 id="toc-title">{lang === 'fr' ? 'Sommaire' : 'On this page'}</h2>
+          <ul class="toc__list">
+            {sections.map(({ slug, text }) => (
+              <li>
+                <a href={`#${slug}`}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <article class="prose" lang={lang}>
+      <Content />
+    </article>
+  </div>
   <div class="post-end">
     {
       parts.length > 1 && (
