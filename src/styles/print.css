@@ -14,7 +14,8 @@
   .bar,
   .categories,
   .toc,
-  .footer {
+  .footer,
+  .email:has(button) {
     display: none;
   }
 

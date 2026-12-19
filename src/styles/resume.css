@@ -48,6 +48,22 @@
   list-style: disc;
 }
 
+.email button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.email button:hover {
+  text-decoration-thickness: 0.16em;
+}
+
 @media (width >= 48rem) {
   .jobs > li {
     display: grid;
