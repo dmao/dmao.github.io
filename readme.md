@@ -38,5 +38,5 @@ The favicon is the circle alone. After changing `public/favicon.svg`, export `fa
 
 ## Deploy
 
-A push to `master` builds and publishes the site (`.github/workflows/deploy.yml`).
+A push to `main` builds and publishes the site (`.github/workflows/deploy.yml`).
 In the repository settings, Pages > Source must be set to "GitHub Actions".
