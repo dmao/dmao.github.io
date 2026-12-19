@@ -31,9 +31,6 @@ class MyCard extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' }).innerHTML = `
-      <style>
-        .title { font-weight: 700; }   /* only sets weight */
-      </style>
       <p class="title">Inside the shadow root</p>
       <slot></slot>
     `;
@@ -42,14 +39,14 @@ class MyCard extends HTMLElement {
 customElements.define('my-card', MyCard);
 ```
 
-The paragraph inside the shadow root renders green, in a cursive font, 24 px, double-spaced and centred. The page's `p { … }` or `.title { … }` rules could not have reached it, yet five values from `<body>` did. The component only ever chose the weight.
+The paragraph inside the shadow root renders green, in a cursive font, 24 px, double-spaced and centred. The page's `p { … }` or `.title { … }` rules could not have reached it, yet five values from `<body>` did. The component has no styles of its own.
 
 Try it. This is a real shadow root: untick a line to remove it from the page.
 
 <figure class="demo">
   <div class="demo__code">
     <fieldset>
-      <legend><code>body</code> in the page</legend>
+      <legend><code>body</code></legend>
       <label><input type="checkbox" name="color" checked /> <code>color: green</code></label>
       <label><input type="checkbox" name="family" checked /> <code>font-family: cursive</code></label>
       <label><input type="checkbox" name="size" checked /> <code>font-size: 24px</code></label>
@@ -57,26 +54,21 @@ Try it. This is a real shadow root: untick a line to remove it from the page.
       <label><input type="checkbox" name="align" checked /> <code>text-align: center</code></label>
     </fieldset>
     <fieldset>
-      <legend><code>.title</code> in the page</legend>
+      <legend><code>.title</code></legend>
       <label><input type="checkbox" name="title" checked /> <code>text-decoration: underline</code></label>
     </fieldset>
-    <div>
-      <p class="demo__own"><code>.title</code> in the component</p>
-      <p><code>font-weight: 700</code></p>
-    </div>
   </div>
   <div class="demo__page">
     <p class="title">In the page</p>
     <my-card>
       <template shadowrootmode="open">
-        <style>.title { font-weight: 700; }</style>
         <p class="title">Inside the shadow root</p>
         <slot></slot>
       </template>
       <span>Slotted text</span>
     </my-card>
   </div>
-  <figcaption>The dashed box is the component. The <code>body</code> values reach all three texts. The page’s <code>.title</code> rule only reaches the one in the page, although the paragraph in the shadow root has the same class. That paragraph is bold because the component says so.</figcaption>
+  <figcaption>The dashed box is the component. The <code>body</code> values reach all three texts. The underline stops at the component: the paragraph in the shadow root has the class <code>title</code> too, but the page’s rule cannot reach it.</figcaption>
 </figure>
 
 The same flat-tree rule decides `em` and `%` values: an `em` inside the shadow tree is relative to the font size inherited from the page ([MDN: &lt;length>](https://developer.mozilla.org/en-US/docs/Web/CSS/length)).
@@ -97,6 +89,115 @@ Inheritance is the main channel, but not the only one. Each row below reaches pa
 | `@font-face`, `@property` | Fonts and registered properties declared in the document | Fonts the page declares with `@font-face` are usable inside your tree. `@property` registrations are global: the page and every shadow tree share one registration map, so a page that registers a property with your name changes yours too ([CSS Properties and Values API](https://drafts.css-houdini.org/css-properties-values-api-1/#at-property-rule)). |
 | Environment | `prefers-color-scheme`, `prefers-reduced-motion`, forced colors, zoom, viewport size | Read from the user and the window, the same for every tree. Media queries inside the shadow root see the page's viewport, not the component's size ([MDN: @media width](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/width)). |
 | Attributes on ancestors | `<html lang="ar" dir="rtl">` | `dir` sets `direction`, which inherits. `lang` reaches `:lang()`, hyphenation and `quotes`. |
+
+The four that follow are live. Lines with a checkbox are the page's CSS; the others belong to the component.
+
+### A custom property with the same name
+
+<figure class="demo">
+  <div class="demo__code">
+    <fieldset>
+      <legend><code>:root</code></legend>
+      <label><input type="checkbox" name="gap" checked /> <code>--gap: 40px</code></label>
+    </fieldset>
+    <div class="demo__own">
+      <p><code>.row</code> in the component</p>
+      <p><code>gap: var(--gap, 8px)</code></p>
+    </div>
+  </div>
+  <div class="demo__page">
+    <my-card>
+      <template shadowrootmode="open">
+        <style>.row { display: flex; gap: var(--gap, 8px); } i { width: 2.5rem; height: 2.5rem; background: green; }</style>
+        <div class="row"><i></i><i></i><i></i></div>
+      </template>
+    </my-card>
+  </div>
+  <figcaption>The component meant 8 px. The page happens to use the same name for something else, and its value wins.</figcaption>
+</figure>
+
+### A rule on the host
+
+<figure class="demo">
+  <div class="demo__code">
+    <fieldset>
+      <legend><code>my-card</code></legend>
+      <label><input type="checkbox" name="border" checked /> <code>border: 4px solid green</code></label>
+      <label><input type="checkbox" name="padding" checked /> <code>padding: 0</code></label>
+      <label><input type="checkbox" name="display" /> <code>display: none</code></label>
+    </fieldset>
+    <div class="demo__own">
+      <p><code>:host</code> in the component</p>
+      <p><code>border: 1px solid gray</code></p>
+      <p><code>padding: 1.5rem !important</code></p>
+    </div>
+  </div>
+  <div class="demo__page">
+    <my-card class="plain">
+      <template shadowrootmode="open">
+        <style>:host { display: block; border: 1px solid gray; padding: 1.5rem !important; }</style>
+        Inside the shadow root
+      </template>
+    </my-card>
+  </div>
+  <figcaption>The page’s border beats the one in <code>:host</code>. The padding holds, because <code>!important</code> reverses the order: the component wins. Tick the last line, and the whole component is gone.</figcaption>
+</figure>
+
+### Parts and slotted content
+
+<figure class="demo">
+  <div class="demo__code">
+    <fieldset>
+      <legend><code>my-card::part(label)</code></legend>
+      <label><input type="checkbox" name="part" checked /> <code>color: green</code></label>
+    </fieldset>
+    <fieldset>
+      <legend><code>my-card p</code></legend>
+      <label><input type="checkbox" name="inner" checked /> <code>color: green</code></label>
+    </fieldset>
+    <fieldset>
+      <legend><code>my-card span</code></legend>
+      <label><input type="checkbox" name="slotted" checked /> <code>color: green</code></label>
+    </fieldset>
+  </div>
+  <div class="demo__page">
+    <my-card>
+      <template shadowrootmode="open">
+        <p part="label">Exposed as a part</p>
+        <p>Not exposed</p>
+        <slot></slot>
+      </template>
+      <span>Slotted text</span>
+    </my-card>
+  </div>
+  <figcaption>Two of the three rules get in. <code>my-card p</code> matches nothing: both paragraphs are in the shadow root, and only the first one is exposed with <code>part="label"</code>.</figcaption>
+</figure>
+
+### The colour scheme
+
+<figure class="demo">
+  <div class="demo__code">
+    <fieldset>
+      <legend><code>:root</code></legend>
+      <label><input type="checkbox" name="scheme" checked /> <code>color-scheme: dark</code></label>
+    </fieldset>
+    <div class="demo__own">
+      <p><code>:host</code> in the component</p>
+      <p><code>background: Canvas</code></p>
+      <p><code>color: CanvasText</code></p>
+    </div>
+  </div>
+  <div class="demo__page">
+    <my-card class="plain">
+      <template shadowrootmode="open">
+        <style>:host { display: block; padding: 1.5rem; background: Canvas; color: CanvasText; } label { display: block; margin-bottom: 1rem; } input { max-width: 100%; box-sizing: border-box; }</style>
+        <label>Name <input type="text" /></label>
+        <button type="button">A native button</button>
+      </template>
+    </my-card>
+  </div>
+  <figcaption>Nothing here sets a dark colour. The page changed one inherited value, and the browser redrew the field, the button and the system colours.</figcaption>
+</figure>
 
 The useful mental model: the page cannot pick your elements, but it can set the **starting values** they inherit and the **environment** they are drawn in.
 
@@ -121,6 +222,31 @@ Three of these cause most bugs in practice:
 - **`text-align: center`** on a page wrapper centres every line of text in the component.
 - **`visibility: hidden`** on an ancestor hides the component, but a child with `visibility: visible` reappears, which surprises people used to `display: none` ([MDN: visibility](https://developer.mozilla.org/en-US/docs/Web/CSS/visibility)).
 - **`color-scheme`** silently changes native controls, and decides whether a nested iframe stays transparent.
+
+The second one is the strangest, so here it is:
+
+<figure class="demo">
+  <div class="demo__code">
+    <fieldset>
+      <legend><code>my-card</code></legend>
+      <label><input type="checkbox" name="visibility" checked /> <code>visibility: hidden</code></label>
+    </fieldset>
+    <div class="demo__own">
+      <p><code>.badge</code> in the component</p>
+      <p><code>visibility: visible</code></p>
+    </div>
+  </div>
+  <div class="demo__page">
+    <my-card>
+      <template shadowrootmode="open">
+        <style>.badge { visibility: visible; }</style>
+        <p>The rest of the component</p>
+        <p class="badge">The badge</p>
+      </template>
+    </my-card>
+  </div>
+  <figcaption>The page hides the component, border included, but the badge is still there. Untick the line to see the rest.</figcaption>
+</figure>
 
 ## What does not cross the boundary
 

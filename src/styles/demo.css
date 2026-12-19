@@ -1,4 +1,4 @@
-/* Interactive demo in a post: the ticked declarations apply to .demo__page, which stands for <body> */
+/* Interactive demos in a post. A ticked line applies to .demo__page, which stands for the page. */
 
 .demo {
   display: grid;
@@ -29,7 +29,7 @@
 }
 
 .demo legend,
-.demo__own {
+.demo__own p:first-child {
   padding: 0;
   font-weight: 650;
 }
@@ -74,9 +74,10 @@
   padding: 1.25rem;
   background: #fff;
   color: #303044;
+  color-scheme: light;
 }
 
-.demo my-card {
+.demo my-card:not(.plain) {
   display: block;
   padding: 0.5rem 1rem;
   border: 2px dashed #8a8aa3;
@@ -102,9 +103,39 @@
   text-align: center;
 }
 
-/* A plain class selector: it would match inside the shadow root too, if it could. */
+/* Plain selectors: they would match inside the shadow root too, if they could. */
 .demo:has([name='title']:checked) .title {
   text-decoration: underline;
+}
+
+.demo:has([name='gap']:checked) .demo__page {
+  --gap: 40px;
+}
+
+.demo:has([name='border']:checked) my-card {
+  border: 4px solid green;
+}
+
+.demo:has([name='padding']:checked) my-card {
+  padding: 0;
+}
+
+.demo:has([name='display']:checked) my-card {
+  display: none;
+}
+
+.demo:has([name='part']:checked) my-card::part(label),
+.demo:has([name='inner']:checked) my-card p,
+.demo:has([name='slotted']:checked) my-card span {
+  color: green;
+}
+
+.demo:has([name='scheme']:checked) .demo__page {
+  color-scheme: dark;
+}
+
+.demo:has([name='visibility']:checked) my-card {
+  visibility: hidden;
 }
 
 @media (width >= 48rem) {
